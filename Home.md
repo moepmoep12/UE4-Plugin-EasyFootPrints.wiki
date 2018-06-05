@@ -1,18 +1,22 @@
 **Adding the plugin to your project:**
 
+![Preview](https://media.giphy.com/media/YVOmRpcS6CG99eiszB/giphy.gif)
+
 > In your project folder move the EasyFootPrints folder into the Plugins folder located at /MyProject/Plugins . If you don't have a Plugins folder, create it.
 > In the UE4 Editor go to Edit -> Plugins and make sure the plugin is turned on.
 
 **Adding the FootPrint Component to your character**
 >  The plugin is designed as a component which needs a character to be attached to. To add it to your character do the following :  
 > Open your character blueprint. Click on "Add Component" and search for FootPrint.
+>
+>![Add Component](https://i.imgur.com/SEUZkA4.png)
 
 
 **Customize the FootPrint Component:**
 > Once you have the FootPrint Component added to your character you have several options to customize it. Open the component details panel by clicking onto the FootPrint Component.
 > The details panel will be shown on the right side. When hovering over the parameters a short description text explains their usage. For further details read below.
 > 
-> ![Component_Details](/uploads/020240532e91a0b6999f178cc4a1577a/Component_Details.png)
+> ![Component Details](https://i.imgur.com/D1vWxhZ.png)
 
 <details>
 <summary> <b> Parameter Details </b> </summary>
@@ -36,18 +40,18 @@
 > For characters the plugin should be called when a specified foot touches the ground. When that happens an event should be called that will call the Create FootPrint method of EasyFootPrints. This event can be defined in the following way:
 > 
 > *  In your character blueprint create a new custom event and name it "Foot Down". This event should call the "Create 2D FootPrint" function from the FootPrint Component.
-
-> ![Foot_Down_Event](/uploads/8c6f1efd51c05ff347a8f7fa1f520a5e/Foot_Down_Event.png)
+>
+> ![Foot_Down_Event](https://i.imgur.com/pOwoQG0.png)
 
 
 > *  Open your run/walk animation and search for a frame when a foot touches the ground. Create a new notify and name it "FootDown"
 > *  Repeat for all feet, those should call the same notify defined above. The plugin will determine which foot is touching the ground
-
+>
 > ![Create_Notify](/uploads/e63efc36064fbd91550f41edd55ccd1b/Create_Notify.png)
 
 > *  Now switch to your animation blueprint. Add the Anim Notify Event "AnimNotify_FootDown". This should call your FootDown event defined in your character. Therefore you need a reference to your character this can be done like shown in the example. Note that your cast might look different - depending on your character. 
 
-> ![AnimNotify_call_FootDown_Event](/uploads/611c52175260b0b10e0272f168f74c59/AnimNotify_call_FootDown_Event.png)
+> ![AnimNotify_call_FootDown_Event](https://i.imgur.com/QIDU4o1.png)
 
 
 **Create a landscape material:** 
@@ -57,7 +61,7 @@
 > * Open the created material instance and fill in the required parameters, make sure to click on "Params" in the toolbar at the top to see all parameters
 > * RenderTarget : Every material instance needs its own RenderTarget. To create one click on the drop down menu and select " Render Target" under create new asset.
 
-> ![create_render_target](/uploads/498c708520612cb660d6488cecfff72c/create_render_target.png)
+> ![create_render_target](https://i.imgur.com/NpxA1mu.png)
 
 > * Depth : Determines how deep your footprints will be
 > * EmissiveColorMultiplier : Determines how much light will be emitted by your material
@@ -66,4 +70,4 @@
 > * TesselationHeight : Determines how much your material will be pushed up by tessellation
 > * PhysMaterial : The physical material that is used for this material. It specifies which effect will be played when walking through it as well as which sound to play. To create a new one right click in the UE4 Editor and select Physics-> Physical Material. **Important:** The parent class needs to be PhysMaterial_EasyFootPrints. 
 
-> ![create_pysmat](/uploads/1f4e74216083164f25055f9eb1294bc9/create_pysmat.png)
+> ![create_pysmat](https://i.imgur.com/gEcTYsF.png)
