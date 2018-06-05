@@ -7,8 +7,6 @@
 >  The plugin is designed as a component which needs a character to be attached to. To add it to your character do the following :  
 > Open your character blueprint. Click on "Add Component" and search for FootPrint.
 
-![Test](https://imgur.com/a/Cf7by6i)
-
 
 **Customize the FootPrint Component:**
 > Once you have the FootPrint Component added to your character you have several options to customize it. Open the component details panel by clicking onto the FootPrint Component.
